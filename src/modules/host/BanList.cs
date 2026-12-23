@@ -42,7 +42,7 @@ internal static class BanListJoinPatch
 {
 	static void Postfix(AmongUsClient __instance, ClientData data)
 	{
-		Debug.Log($"Player '${data.PlayerName}' joined!");
+		Debug.Log($"Player '{data.PlayerName}' joined!");
 		Debug.Log($"PUID: {data.ProductUserId}");
 		Debug.Log($"Code: {data.FriendCode}");
 		if (__instance.AmHost && data != null && BanList.Contains(data))
