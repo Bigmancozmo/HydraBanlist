@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using HarmonyLib;
 using InnerNet;
-using UnityEngine;
 
 namespace HydraMenu.modules.host;
 
@@ -42,9 +41,7 @@ internal static class BanListJoinPatch
 {
 	static void Postfix(AmongUsClient __instance, ClientData data)
 	{
-		Debug.Log($"Player '{data.PlayerName}' joined!");
-		Debug.Log($"PUID: {data.ProductUserId}");
-		Debug.Log($"Code: {data.FriendCode}");
+		HydraMenu.Hydra.Log.LogInfo($"Player '{data.PlayerName}' joined | {data.ProductUserId}\t{data.FriendCode}");
 		if (__instance.AmHost && data != null && BanList.Contains(data))
 			__instance.KickPlayer(data.Id, true);
 	}
