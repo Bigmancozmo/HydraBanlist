@@ -6,6 +6,7 @@ using HydraMenu.modules;
 using HydraMenu.routines;
 using HydraMenu.ui;
 using UnityEngine;
+using HydraMenu.modules.host;
 
 namespace HydraMenu;
 
@@ -42,6 +43,7 @@ internal class Hydra : BasePlugin
 		}
 
 		config.Initialize();
+		BanList.Load();
 
 		Log.LogInfo($"Plugin {MyPluginInfo.PLUGIN_GUID} has loaded!");
 	}
