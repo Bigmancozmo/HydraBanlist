@@ -2,6 +2,7 @@
 using AmongUs.GameOptions;
 using HydraMenu.assets;
 using HydraMenu.modules;
+using HydraMenu.modules.host;
 using HydraMenu.network;
 using InnerNet;
 using System;
@@ -129,6 +130,7 @@ namespace HydraMenu.ui.sections
 			}
 
 			bool hasAnticheat = Utilities.IsAnticheatPresent();
+			bool isMe = target.Data.Puid == EOSManager.Instance.ProductUserId;
 
 			// If we want to get a player's name, we have to use NetworkedPlayerInfo::PlayerName instead of PlayerControl::name to avoid
 			// getting the incorrect name if the player is shapeshifted to another player
@@ -153,6 +155,37 @@ namespace HydraMenu.ui.sections
 			}
 
 			GUILayout.Label(playerInfo);
+
+
+			GUILayout.BeginHorizontal();
+			if (GUILayout.Button("Copy Friend Code"))
+			{
+				GUIUtility.systemCopyBuffer = target.Data.FriendCode;
+				Hydra.notifications.Send("Copy Friend Code", $"Copied {target.Data.PlayerName}'s friend code to the clipboard");
+			}
+
+			if (GUILayout.Button("Copy PUID"))
+			{
+				GUIUtility.systemCopyBuffer = target.Data.Puid;
+				Hydra.notifications.Send("Copy PUID", $"Copied {target.Data.PlayerName}'s PUID to the clipboard");
+			}
+			GUILayout.EndHorizontal();
+
+			if (!isMe && GUILayout.Button("Add to Ban List"))
+			{
+				BanList.Add(target.Data.Puid, target.Data.FriendCode);
+				
+				bool amHost = AmongUsClient.Instance.AmHost;
+				if (amHost)
+				{
+					AmongUsClient.Instance.KickPlayer(target.OwnerId, true);
+					Hydra.notifications.Send("Ban List", $"Added {target.Data.PlayerName} to your ban list and banned them");
+				}
+				else
+				{
+					Hydra.notifications.Send("Ban List", $"Added {target.Data.PlayerName} to your ban list. You aren't the host, so they're still here");
+				}
+			}
 
 			Controls.PlayerSpecificToggle("Spectate", ModuleManager.spectatePlayer, target);
 			Controls.PlayerSpecificToggle("Pet Player", Hydra.routines.petPlayer, target);

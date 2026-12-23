@@ -31,6 +31,15 @@ internal static class BanList
 		}
 	}
 
+	public static void Add(string puid, string friendCode)
+	{
+		if (!string.IsNullOrEmpty(puid)) Ids.Add(puid);
+		if (!string.IsNullOrEmpty(friendCode)) Ids.Add(friendCode);
+
+		var path = Path.Combine(BepInEx.Paths.ConfigPath, "banlist.txt");
+		File.AppendAllText(path, $"\n{puid}\t{friendCode}");
+	}
+
 	public static bool Contains(ClientData c) =>
 		(!string.IsNullOrEmpty(c.ProductUserId) && Ids.Contains(c.ProductUserId)) ||
 		(!string.IsNullOrEmpty(c.FriendCode) && Ids.Contains(c.FriendCode));
