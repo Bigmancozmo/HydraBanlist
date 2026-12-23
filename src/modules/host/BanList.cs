@@ -41,7 +41,6 @@ internal static class BanListJoinPatch
 {
 	static void Postfix(AmongUsClient __instance, ClientData data)
 	{
-		HydraMenu.Hydra.Log.LogInfo($"Player '{data.PlayerName}' joined | {data.ProductUserId}\t{data.FriendCode}");
 		if (__instance.AmHost && data != null && BanList.Contains(data))
 			__instance.KickPlayer(data.Id, true);
 	}
